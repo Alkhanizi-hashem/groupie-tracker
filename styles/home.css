@@ -1,0 +1,30 @@
+body {
+    background: linear-gradient(to right, #36387d, #03083b, #23434d);
+    display: sticky;
+    justify-content: center;
+    
+}
+.boxes {
+    display: flex;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    align-content: center;
+}
+.box {
+    height: 5%;
+    width: 25%;
+    background-color: aqua;
+
+}
+.home {
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    text-decoration: none;
+
+}
+.logo {
+    display: sticky;
+    margin: 5%;
+    transform: translateX(50%);
+}

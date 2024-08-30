@@ -12,6 +12,7 @@ type Artist struct {
 	Image   string   `json:"image"`
 	Name    string   `json:"name"`
 	Members []string `json:"members"`
+	Memlen int
 	Year    int      `json:"creationDate"`
 	Album   string   `json:"firstAlbum"`
 	Loc string `json:"locations"`
@@ -19,24 +20,27 @@ type Artist struct {
 	Rela string `json:"relations"`
 }
 
-func ParseAPI() {
+func ParseAPI() []Artist {
 	url := "https://groupietrackers.herokuapp.com/api/artists"
 	as, err := http.Get(url)
 	if err != nil{
 		fmt.Print(err)
-		return
+		return nil
 	}
 	defer as.Body.Close()
 	data,err:=io.ReadAll(as.Body)
 	if err != nil{
 		fmt.Print(err)
-		return
+		return nil
 	}
 	var ar []Artist
 	err = json.Unmarshal(data,&ar)
+	for i,j:= range ar{
+		ar[i].Memlen=len(j.Members)
+	}
 	if err !=nil {
 		fmt.Print(err)
-		return
+		return nil
 	}
-	fmt.Printf("Artist: %v\n%v",ar[0].Members,len(ar[0].Members))
+	return ar
 }
