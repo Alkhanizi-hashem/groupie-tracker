@@ -14,23 +14,33 @@
     <div class="boxes">
         {{range .}}
         <form id="myForm" action="/artist" method="post">
-            <div class="box" role="button" onclick="document.getElementById('myForm').submit();" name="Rela" value="{{.Rela}}">
-                <img src="{{.Image}}" name="Image" value="{{.Image}}">
-                <div class="Texts" name="ID" value="{{.ID}}">
-                    <h3 name="Name" value="{{.Name}}">
+            <input type="hidden"   name="Image" value="{{.Image}}">
+            <input type="hidden"   name="ID" value="{{.ID}}">
+            <input type="hidden"   name="Name" value="{{.Name}}">
+            <input type="hidden"    name="Year" value="{{.Year}}">
+            <input type="hidden"     name="Memb" value="{{.Memb}}">
+            <input type="hidden"       name="Memlen" value="{{.Memlen}}">
+            <button class="box" type="submit" name="Rela" value="{{.Rela}}">
+                <img src="{{.Image}}">
+                <div class="Texts">
+                    <h3 >
                         {{.Name}}
                     </h3>
-                    <span class="Year" name="Year" value="{{.Year}}">
+                    <span class="Year">
                         {{.Year}}
                     </span>
-                    <span class="Members" name="Memb" value="{{.Memb}}">
-                        {{.Memb}}
-                    </span>
-                    <span class="Mem" name="Memlen" value="{{.Memlen}}">
+                    <div class="Members">
+                        {{range .Members}}
+                        <div>
+                            [{{.}}]
+                        </div>
+                        {{end}}
+                    </div>
+                    <span class="Mem">
                         {{.Memlen}}
                     </span>
                 </div>
-            </div>
+            </button>
         </form>
         {{end}}
     </div>

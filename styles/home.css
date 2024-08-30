@@ -22,6 +22,8 @@ body {
 
 }
 .box {
+    padding:0;
+    border:0;
     display: flex;
     height: 193px;
     width: 460px;
@@ -41,27 +43,42 @@ body {
         position: static;
         color: white;
         font-family: 'Outfit',sans-serif;
-        align-content: center;
-        font-weight: 500;
-        font-size: 1.5em;
+        font-size: 1.9em;
+        font-weight: 600;
         margin-bottom: 0;
+        text-align: left;
+        transition: 0.3s;
         
     }
     .Year {
         font-size: auto;
+        display: flex;
+        align-content: center;
+        text-align: left;
         transition: 0.3s;
     }
     .Mem {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
         margin-top: auto;
-        margin-bottom: 20px;
+        margin-bottom: 13px;
         transition: 0.3s;
     }
     .Members {
-        font-size: auto;
+        text-align: left;
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-content: center;
+        justify-items: center;
+        font-size: 1.0em;
+        column-gap: 5px;
         color:  #8080d7;
-        padding-right: 15px;
         margin: auto;
         margin-left: 0;
+        max-height: 95px;
+        max-width: 247px;
         transition: 0.3s;
     }
 }
@@ -82,18 +99,23 @@ body {
         color: white;
         font-family: 'Outfit',sans-serif;
         align-content: center;
-        font-weight: 600;
-        transition: 0.5s;
+        font-size: 1.8em;
 
     }
     .Year {
-        font-size: 0.7em;
+        font-size: 0.9em;
         transition: 0.3s;
     }
     .Mem {
+        font-size: 1.1em;
+        transform: translateY(10px);
         margin-top: auto;
-        margin-bottom: 5px;
         transition: 0.3s;
+    }
+
+    h3,.Year{
+        transform: translateY(-15px);
+        transition: 0.2s;
     }
 }
 .home {
@@ -110,6 +132,7 @@ body {
 }
 .Texts {
     display: flex;
+    height: 193px;
     flex-direction: column;
     transform: translateX(10px);
     color: white;
