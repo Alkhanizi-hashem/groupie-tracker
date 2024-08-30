@@ -4,12 +4,32 @@
     <link rel="stylesheet" href="../styles/home.css">
 </head>
 <body>
-    <div class="logo"><h1><a href="/" class="home">
-        Groupie-Tracker
-    </a></h1></div>
+    <div class="logo">
+        <h1>
+            <a href="/" class="home">
+                Groupie-Tracker
+            </a>
+        </h1>
+    </div>
     <div class="boxes">
-    {{range .}}
-    <div class="box">{{.Name}}</div>
-    {{end}}
-</div>
+        {{range .}}
+            <div class="box">
+                <img src="{{.Image}}">
+                <div class="Texts">
+                    <h3>
+                        {{.Name}}
+                    </h3>
+                    <span class="Year">
+                        {{.Year}}
+                    </span>
+                    <span class="Members">
+                        {{.Memb}}
+                    </span>
+                    <span class="Mem">
+                        {{.Memlen}}
+                    </span>
+                </div>
+            </div>
+        {{end}}
+    </div>
 </body>

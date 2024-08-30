@@ -12,7 +12,8 @@ type Artist struct {
 	Image   string   `json:"image"`
 	Name    string   `json:"name"`
 	Members []string `json:"members"`
-	Memlen int
+	Memb string
+	Memlen string
 	Year    int      `json:"creationDate"`
 	Album   string   `json:"firstAlbum"`
 	Loc string `json:"locations"`
@@ -36,7 +37,14 @@ func ParseAPI() []Artist {
 	var ar []Artist
 	err = json.Unmarshal(data,&ar)
 	for i,j:= range ar{
-		ar[i].Memlen=len(j.Members)
+		if len(j.Members) > 1 {
+			ar[i].Memlen=fmt.Sprintf("%v Members",len(j.Members))
+		} else {
+			ar[i].Memlen="Solo Artist"
+		}
+		for _,y:= range j.Members{
+			ar[i].Memb+="["+y+"]"+"\n"
+		}
 	}
 	if err !=nil {
 		fmt.Print(err)

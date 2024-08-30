@@ -1,5 +1,15 @@
 body {
-    background: linear-gradient(to right, #36387d, #03083b, #23434d)
+    background: linear-gradient(to right, #36387d, #03083b, #23434d);
+}
+.logo {
+    background: linear-gradient(to right, #36387d, #03083b, #23434d);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+    margin-bottom: 5%;
     
 }
 .boxes {
@@ -9,27 +19,100 @@ body {
     justify-items: center;
     align-items: center;
     align-content: center;
+
 }
 .box {
+    display: flex;
     height: 193px;
     width: 460px;
-    border-radius: 22px;
-    background-color: aqua;
+    border-radius: 25px;
+    background-color: #8080d7;
     margin: 20px;
+    transition: 0.3s;
+    img {
+        height: 168px;
+        width: 168px;
+        border-radius: 22px;
+        margin: 12.5px;
+        transition: 0.3s;
+    }
+    h3 {
+        display: flex;
+        position: static;
+        color: white;
+        font-family: 'Outfit',sans-serif;
+        align-content: center;
+        font-weight: 500;
+        font-size: 1.5em;
+        margin-bottom: 0;
+        
+    }
+    .Year {
+        font-size: auto;
+        transition: 0.3s;
+    }
+    .Mem {
+        margin-top: auto;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+    .Members {
+        font-size: auto;
+        color:  #8080d7;
+        padding-right: 15px;
+        margin: auto;
+        margin-left: 0;
+        transition: 0.3s;
+    }
+}
+.box:hover {
+    background-color: #2a255f;
+    cursor: pointer;
+    transition: 0.3s;
+    img {
+        margin:0;
+        height: 194px;
+        width: 194px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        transition: 0.3s;
+    }
+    h3 {
+        position: static;
+        color: white;
+        font-family: 'Outfit',sans-serif;
+        align-content: center;
+        font-weight: 600;
+        transition: 0.5s;
 
+    }
+    .Year {
+        font-size: 0.7em;
+        transition: 0.3s;
+    }
+    .Mem {
+        margin-top: auto;
+        margin-bottom: 5px;
+        transition: 0.3s;
+    }
 }
 .home {
     font-family: 'Outfit', sans-serif;
     color: white;
     text-decoration: none;
-    transform: translateX(50%);
+    font-size: 1.5em;
+    transition: 0.5s;
+
 }
-.logo {
-    position: sticky;
-    top: 0;
-    width: 100%;
+.home:hover{
+    text-decoration: underline  #8080d7;
+    transition: 0.5s;
+}
+.Texts {
     display: flex;
-    align-items: center;
-    z-index: 1000;
-    margin: 5%;
+    flex-direction: column;
+    transform: translateX(10px);
+    color: white;
+    font-family: "Outfit",sans-serif;
 }
+
