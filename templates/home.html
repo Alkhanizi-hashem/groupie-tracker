@@ -13,20 +13,20 @@
     </div>
     <div class="boxes">
         {{range .}}
-        <form id="myform" action="/artist" method="post">
-            <div class="box" onclick="document.getElementById('myForm').submit();">
-                <img src="{{.Image}}">
-                <div class="Texts">
-                    <h3>
+        <form id="myForm" action="/artist" method="post">
+            <div class="box" role="button" onclick="document.getElementById('myForm').submit();" name="Rela" value="{{.Rela}}">
+                <img src="{{.Image}}" name="Image" value="{{.Image}}">
+                <div class="Texts" name="ID" value="{{.ID}}">
+                    <h3 name="Name" value="{{.Name}}">
                         {{.Name}}
                     </h3>
-                    <span class="Year">
+                    <span class="Year" name="Year" value="{{.Year}}">
                         {{.Year}}
                     </span>
-                    <span class="Members">
+                    <span class="Members" name="Memb" value="{{.Memb}}">
                         {{.Memb}}
                     </span>
-                    <span class="Mem">
+                    <span class="Mem" name="Memlen" value="{{.Memlen}}">
                         {{.Memlen}}
                     </span>
                 </div>

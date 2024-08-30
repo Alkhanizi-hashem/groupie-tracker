@@ -57,3 +57,16 @@ func artistpage(w http.ResponseWriter,r *http.Request){
 		return
 	}
 }
+
+func errorpage(w http.ResponseWriter, r *http.Request){
+	if r.URL.Path != "/error" {
+		http.Error(w, "Page not found", http.StatusNotFound)
+		return
+	}
+	t, err := template.ParseFiles("templates/error.html")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	t.Execute(w, "")
+}
