@@ -5,5 +5,6 @@ import "net/http"
 func main() {
 	http.Handle("/styles/",http.StripPrefix("/styles/",http.FileServer(http.Dir("styles"))))
 	http.HandleFunc("/",homepage)
+	http.HandleFunc("/artist",artistpage)
 	http.ListenAndServe(":8080",nil)
 }

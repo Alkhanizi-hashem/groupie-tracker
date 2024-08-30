@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 )
 
 type Artist struct {
@@ -21,7 +22,26 @@ type Artist struct {
 	Rela string `json:"relations"`
 }
 
-func ParseAPI() []Artist {
+type Event struct {
+	ID int `json:"id"`
+	Relation map[string][]string `json:"datesLocations"`
+}
+
+type APIResponse struct {
+	Index []Event `json:"index"`
+}
+
+type ArtistPage struct {
+	Image   string   
+	Name    string
+	Memb string
+	Memlen string
+	Year    int    
+	Album   string
+	Concerts string
+}
+
+func ParseHomeAPI() []Artist {
 	url := "https://groupietrackers.herokuapp.com/api/artists"
 	as, err := http.Get(url)
 	if err != nil{
@@ -51,4 +71,44 @@ func ParseAPI() []Artist {
 		return nil
 	}
 	return ar
+}
+
+func ParseArtistAPI(a Artist) ArtistPage {
+url:=a.Rela
+as, err := http.Get(url)
+	if err != nil{
+		fmt.Print(err)
+		os.Exit(1)
+	}
+	defer as.Body.Close()
+	data,err:=io.ReadAll(as.Body)
+	if err != nil{
+		fmt.Print(err)
+		os.Exit(1)
+	}
+	var api APIResponse
+	err = json.Unmarshal(data,&api)
+	if err != nil{
+		fmt.Print(err)
+		os.Exit(1)
+	}
+	var AP ArtistPage
+	for _,event := range api.Index{
+		if event.ID == a.ID{
+			AP.Album = a.Album
+			AP.Image = a.Image
+			AP.Memb = a.Memb
+			AP.Memlen = a.Memlen
+			AP.Name = a.Name
+			AP.Year = a.Year
+			for i,j := range event.Relation{
+				AP.Concerts+=i+":\n"
+				for _,h := range j{
+					AP.Concerts+=h+"\n"
+				}
+			}
+			break
+		}
+	}
+	return AP
 }

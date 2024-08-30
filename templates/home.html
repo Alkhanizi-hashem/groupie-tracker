@@ -13,7 +13,8 @@
     </div>
     <div class="boxes">
         {{range .}}
-            <div class="box">
+        <form id="myform" action="/artist" method="post">
+            <div class="box" onclick="document.getElementById('myForm').submit();">
                 <img src="{{.Image}}">
                 <div class="Texts">
                     <h3>
@@ -30,6 +31,7 @@
                     </span>
                 </div>
             </div>
+        </form>
         {{end}}
     </div>
 </body>
