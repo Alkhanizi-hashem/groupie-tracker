@@ -11,12 +11,12 @@
         transform: translateX(0) translateY(0);
     }
     To {
-        transform: translateX(-40px) translateY(40px);
+        transform: translateX(-30px) translateY(30px);
     }
 }
 @keyframes TextAniUp {
     from {
-        transform: translateY(183.5px);
+        transform: translateY(120px);
     }
     to {
         transform: translateY(0);
@@ -24,7 +24,7 @@
 }
 @keyframes TextAniDown {
     from {
-        transform: translateY(-183.5px);
+        transform: translateY(-120px);
     }
     to {
         transform: translateY(0);
@@ -87,13 +87,13 @@ body {
     background-color: #A9D8D9;
     margin-left: 60px;
     margin-right: 15px;
-    height: 555px;
-    width: 555px;
+    height: 450px;
+    width: 450px;
     border-radius: 25px;
 }
 img{
-    height: 555px;
-    width: 555px;
+    height: 450px;
+    width: 450px;
     border-radius: 25px;
     animation: ImageAni 0.5s 1.5s both;
     }
@@ -104,14 +104,14 @@ img{
     color: #2A255F;
     font-weight: 700;
     font-size: 1.2em;
-    transform: translateY(10px) translateX(227.5px);
+    transform: translateY(5px) translateX(175px);
 }
 .container{
 
     display: flex;
     justify-content: center;
-    height: 515px;
-    width: 560px;
+    height: 420px;
+    width: 450px;
     margin: auto;
     margin-top: 40px;
     animation: Opa 0.5s 0.5s both;
@@ -122,8 +122,8 @@ img{
         font-size: 1.5em;
     }
     animation: Opa 0.5s 1.5s both;
-    height: 515px;
-    width: 515px;
+    height: 420px;
+    width: 420px;
     border-radius: 25px;
     background-color: #2A255F;
     align-self: center;
@@ -134,17 +134,20 @@ img{
     font-family: 'Roboto',sans-serif;
     z-index: -1000;
 }
+.Abox {
+    justify-content: flex-start;
+}
 .Ytext {
     position: absolute;
     height: 74px;
-    width: 560px;
+    width: 450px;
     background-color: #8080d7;
     border-radius: 25px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Outfit',sans-serif;
-    font-size: 1.5em;
+    font-size: 1.2em;
     animation: TextAniUp 0.5s 1s both;
 }
 
@@ -152,19 +155,19 @@ img{
     align-self: flex-end;
     position: absolute;
     height: 74px;
-    width: 560px;
+    width: 450px;
     background-color: #8080d7;
     border-radius: 25px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Outfit',sans-serif;
-    font-size: 1.5em;
+    font-size: 1.2em;
     
     animation: TextAniDown 0.5s 1s both;
 }
 .con {
-    max-width: 380px;
+    max-width: 350px;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
