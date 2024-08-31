@@ -43,6 +43,14 @@ type Text struct{
 	Concerts []string
 }
 
+type Bio struct {
+	Name     string
+	Members  []string
+	Year     int
+	Album    string
+	Concerts map[string][]string
+}
+
 func ParseHomeAPI() []Artist {
 	url := "https://groupietrackers.herokuapp.com/api/artists"
 	as, err := http.Get(url)

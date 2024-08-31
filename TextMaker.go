@@ -7,14 +7,6 @@ import (
 	"time"
 )
 
-type Bio struct {
-	Name     string
-	Members  []string
-	Year     int
-	Album    string
-	Concerts map[string][]string
-}
-
 func TextMaker(artist Bio) Text {
 	var t Text
 
