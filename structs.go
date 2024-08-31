@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strings"
 )
 
 type Artist struct {
@@ -30,11 +31,9 @@ type Event struct {
 type ArtistPage struct {
 	Image    string
 	Name     string
-	Memb     string
+	Para     string
 	Memlen   string
 	Year     int
-	Album    string
-	Concerts string
 }
 
 func ParseHomeAPI() []Artist {
@@ -58,8 +57,12 @@ func ParseHomeAPI() []Artist {
 		} else {
 			ar[i].Memlen = "Solo Artist"
 		}
-		for _, y := range j.Members {
-			ar[i].Memb += "[" + y + "]" + "\n"
+		for l, y := range j.Members {
+			if l == 0 {
+				ar[i].Memb += y
+			} else {
+				ar[i].Memb += "\n" + y
+			}
 		}
 	}
 	if err != nil {
@@ -89,17 +92,17 @@ func ParseArtistAPI(a Artist) ArtistPage {
 		os.Exit(1)
 	}
 	var AP ArtistPage
-	AP.Album = a.Album
+	var bio Bio
 	AP.Image = a.Image
-	AP.Memb = a.Memb
 	AP.Memlen = a.Memlen
 	AP.Name = a.Name
 	AP.Year = a.Year
-	for i, h := range api.Relation {
-		AP.Concerts += i + ":\n"
-		for _, x := range h {
-			AP.Concerts += x + "\n"
-		}
-	}
+	bio.Name = a.Name
+	bio.Album = a.Album
+	bio.Concerts = api.Relation
+	bio.Year = a.Year
+	str:= strings.Split(a.Memb,"\n")
+	bio.Members = str
+	AP.Para = ParaMaker(bio)
 	return AP
 }
