@@ -140,7 +140,7 @@ img{
 .Ytext {
     position: absolute;
     height: 74px;
-    width: 450px;
+    width: 460px;
     background-color: #8080d7;
     border-radius: 25px;
     display: flex;
@@ -155,7 +155,7 @@ img{
     align-self: flex-end;
     position: absolute;
     height: 74px;
-    width: 450px;
+    width: 460px;
     background-color: #8080d7;
     border-radius: 25px;
     display: flex;

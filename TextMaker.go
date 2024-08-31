@@ -74,6 +74,8 @@ func TextMaker(artist Bio) Text {
 			}
 			t.Concerts = append(t.Concerts, fmt.Sprintf("In %s:\t%s.", s, strings.Join(artist.Concerts[loc.location], ", ")))
 		}
+	} else {
+		t.Concerts = append(t.Concerts, "No data")
 	}
 	return t
 }
