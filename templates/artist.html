@@ -4,5 +4,7 @@
     <link rel="stylesheet" href="../styles/artist.css">
 </head>
 <body>
-    <pre>{{.Para}}</pre>
+        {{range .Text.Concerts}}
+        {{.}}
+        {{end}}
 </body>

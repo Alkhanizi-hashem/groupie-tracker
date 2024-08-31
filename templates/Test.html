@@ -1,8 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Groupie | Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;700&family=Outfit:wght@300;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles/artist.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Animation</title>
+    <style>
+        body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(45deg, #3a3d8e, #63b3ed);
+}
+
+.container {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.card {
+    width: 48%;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 1s ease-in-out;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+}
+
+.image {
+    position: relative;
+    margin-right: 20px;
+}
+
+.image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 5px;
+}
+
+.image .members {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    display: none;
+}
+
+.text {
+    color: white;
+}
+
+.text p {
+    margin: 5px 0;
+    padding: 5px 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.concerts {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.concerts ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: white;
+}
+
+.after {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.container:hover .before {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+.container:hover .after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+    </style>
 </head>
 <body>
-    <pre>{{.Concerts}}</pre>
+    <div class="container">
+        <!-- Before animation -->
+        <div class="card before">
+            <div class="content">
+                <div class="image">
+                    <img src="scorpions.png" alt="Scorpions Logo">
+                </div>
+                <div class="text">
+                    <p class="intro">Scorpions is a band formed in 1965</p>
+                    <p class="album">Their first album was released on 21-04-1979.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- After animation -->
+        <div class="card after">
+            <div class="content">
+                <div class="image">
+                    <div class="members">5 Members</div>
+                    <img src="scorpions.png" alt="Scorpions Logo">
+                </div>
+                <div class="text">
+                    <p class="intro">Scorpions is a band formed in 1965</p>
+                    <p class="members">consisting of members: Klaus Meine, Rudolf Schenker, Matthias Jabs, Paweł Mąciwoda, Mikkey Dee</p>
+                    <div class="concerts">
+                        <p>Here are some of their recent concerts:</p>
+                        <ul>
+                            <li>In Auckland, New Zealand: 27-02-2020.</li>
+                            <li>In Queensland, Australia: 22-02-2020.</li>
+                            <li>In New South Wales, Australia: 22-02-2020.</li>
+                            <li>In Victoria, Australia: 19-02-2020.</li>
+                            <li>In Bratislava, Slovakia: 20-11-2019.</li>
+                            <li>In Budapest, Hungary: 18-11-2019.</li>
+                            <li>In Minsk, Belarus: 15-11-2019.</li>
+                            <li>In Yogyakarta, Indonesia: 01-03-2019.</li>
+                        </ul>
+                    </div>
+                    <p class="album">Their first album was released on 21-04-1979.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
+</html>

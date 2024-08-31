@@ -31,9 +31,16 @@ type Event struct {
 type ArtistPage struct {
 	Image    string
 	Name     string
-	Para     string
+	Text     Text
 	Memlen   string
 	Year     int
+}
+
+type Text struct{
+	YearText string
+	AlbumText string
+	Members []string
+	Concerts []string
 }
 
 func ParseHomeAPI() []Artist {
@@ -101,8 +108,7 @@ func ParseArtistAPI(a Artist) ArtistPage {
 	bio.Album = a.Album
 	bio.Concerts = api.Relation
 	bio.Year = a.Year
-	str:= strings.Split(a.Memb,"\n")
-	bio.Members = str
-	AP.Para = ParaMaker(bio)
+	bio.Members = strings.Split(a.Memb,"\n")
+	AP.Text = TextMaker(bio)
 	return AP
 }
