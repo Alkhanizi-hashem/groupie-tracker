@@ -4,7 +4,46 @@
     <link rel="stylesheet" href="../styles/artist.css">
 </head>
 <body>
-        {{range .Text.Concerts}}
-        {{.}}
-        {{end}}
+    <div class="logo">
+        <span class="Year">{{.Year}}</span>
+        <h1>
+            <a href="/" class="home">
+                {{.Name}}
+            </a>
+        </h1>
+    </div>
+    <div class="Page">
+        <div class="image">
+            <div class="Memlen">{{.Memlen}}</div>
+            <img src="{{.Image}}">
+        </div>
+        <div class="container">
+            <div class="Ytext">
+                {{.Text.YearText}}
+            </div>
+            <div class="Box">
+                <h3>Members:</h3> 
+                {{range .Text.Members}}
+                <div>
+                    {{.}}
+                </div>
+                {{end}}
+            </div>
+        </div>
+        <div class="container">
+            <div class="Atext">
+                {{.Text.AlbumText}}
+            </div>
+            <div class="Box">
+                <h3>Here are some of their concerts:</h3>
+                <div class="con">
+                    {{range .Text.Concerts}}
+                        <div>
+                            {{.}}
+                        </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
 </body>

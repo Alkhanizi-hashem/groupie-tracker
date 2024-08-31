@@ -20,7 +20,7 @@ func TextMaker(artist Bio) Text {
 
 	// Determine if the artist is a solo or a band
 	if len(artist.Members) == 1 {
-		t.YearText = fmt.Sprintf("%s is a solo artist who began their musical journey in %d. ", artist.Name, artist.Year)
+		t.YearText = fmt.Sprintf("%s is a solo artist who began in %d.", artist.Name, artist.Year)
 	} else {
 		t.YearText = fmt.Sprintf("%s is a band formed in %d.", artist.Name, artist.Year)
 	}
@@ -80,7 +80,7 @@ func TextMaker(artist Bio) Text {
 					s = string(s[0]-32) + s[1:]
 				}
 			}
-			t.Concerts = append(t.Concerts, fmt.Sprintf("In %s: %s.", s, strings.Join(artist.Concerts[loc.location], ", ")))
+			t.Concerts = append(t.Concerts, fmt.Sprintf("In %s:\t%s.", s, strings.Join(artist.Concerts[loc.location], ", ")))
 		}
 	}
 	return t
