@@ -33,7 +33,7 @@ func artistpage(w http.ResponseWriter,r *http.Request){
 		http.Error(w, "Bad Request", http.StatusBadRequest)
 		return
 	}
-	id,_:=strconv.Atoi(r.FormValue("id"))
+	id,_:=strconv.Atoi(r.FormValue("ID"))
 	Year,_:=strconv.Atoi(r.FormValue("Year"))
 	ar1:= Artist {
 		Album: r.FormValue("Album"),
