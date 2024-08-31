@@ -15,6 +15,7 @@
         {{range .}}
         <form id="myForm" action="/artist" method="post">
             <input type="hidden"   name="Image" value="{{.Image}}">
+            <input type="hidden"   name="Albums" value="{{.ABM}}">
             <input type="hidden"   name="Album" value="{{.Album}}">
             <input type="hidden"   name="ID" value="{{.ID}}">
             <input type="hidden"   name="Name" value="{{.Name}}">

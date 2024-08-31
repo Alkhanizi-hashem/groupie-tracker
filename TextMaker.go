@@ -21,7 +21,7 @@ func TextMaker(artist Bio) Text {
 	t.Members = artist.Members
 	// Handle concerts sorting and formatting
 	if len(artist.Concerts) > 0 {
-
+		t.Atext = "Here are some of their concerts:"
 		// Create a slice to hold the locations for sorting
 		type locationInfo struct {
 			location   string
@@ -75,7 +75,8 @@ func TextMaker(artist Bio) Text {
 			t.Concerts = append(t.Concerts, fmt.Sprintf("In %s:\t%s.", s, strings.Join(artist.Concerts[loc.location], ", ")))
 		}
 	} else {
-		t.Concerts = append(t.Concerts, "No data")
+		t.Atext = "Here are their albums:"
+		t.Concerts = artist.Albums
 	}
 	return t
 }

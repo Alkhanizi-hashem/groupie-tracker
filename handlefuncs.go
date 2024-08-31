@@ -37,6 +37,7 @@ func artistpage(w http.ResponseWriter,r *http.Request){
 	Year,_:=strconv.Atoi(r.FormValue("Year"))
 	ar1:= Artist {
 		Album: r.FormValue("Album"),
+		ABM: r.FormValue("Albums"),
 		Year: Year,
 		ID: id,
 		Name: r.FormValue("Name"),
